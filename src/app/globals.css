@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: "Inter", system-ui, sans-serif;
+    --font-instrument: "Instrument Serif", Georgia, serif;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis controla o scroll */
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans tracking-tightest;
+    letter-spacing: -0.03em;
+    overflow-x: hidden;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: #f84c85;
+    color: #fff;
+  }
+
+  /* Cursor customizado ativo: esconde o cursor nativo (apenas em ponteiro fino). */
+  @media (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Container padrão do site */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-gutter;
+  }
+
+  /* Texto de destaque: Instrument Serif itálico + gradiente (background-clip).
+     Sem bold (peso 400), com espaçamento de letras um pouco maior e leve
+     aumento de tamanho para o serif "respirar" dentro da headline. */
+  .accent-serif {
+    @apply font-serif italic font-normal bg-accent-gradient bg-clip-text text-transparent;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    font-size: 1.06em;
+    padding-right: 0.08em; /* evita clip do glifo itálico à direita */
+  }
+
+  .brand-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* Label de seção — assinatura tipográfica pequena.
+     flex-wrap + min-width:0 nos filhos evita que o texto vaze da tela no
+     mobile quando o rótulo é mais longo que o espaço disponível. */
+  .eyebrow {
+    @apply inline-flex max-w-full flex-wrap items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-ink-muted;
+  }
+  .eyebrow > * {
+    min-width: 0;
+  }
+
+  /* Botão primário */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-canvas transition-colors duration-300 ease-out-expo hover:bg-brand-purple;
+  }
+
+  /* Botão secundário / ghost */
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-ink transition-colors duration-300 ease-out-expo hover:border-ink;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-medium text-ink;
+  }
+
+  .divider {
+    @apply h-px w-full bg-line;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Faixa de gradiente sutil da paleta (para blocos placeholder de imagem) */
+  .placeholder-surface {
+    background:
+      radial-gradient(120% 120% at 15% 15%, rgba(172, 4, 249, 0.16), transparent 55%),
+      radial-gradient(120% 120% at 85% 25%, rgba(248, 76, 133, 0.16), transparent 55%),
+      radial-gradient(120% 120% at 50% 100%, rgba(253, 173, 20, 0.16), transparent 55%),
+      #f7f7f8;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Acessibilidade: substitui animações elaboradas por transições simples. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
